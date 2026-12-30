@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blink</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;overflow:hidden}
+#connexion{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px}
+.eclair{font-size:82px;background:linear-gradient(135deg,#25f4ee,#fe2c55);-webkit-background-clip:text;color:transparent}
+h1{font-size:46px;letter-spacing:-1px}
+.slogan{color:#aaa;margin:8px 0 36px}
+input{width:100%;max-width:340px;padding:16px;margin:7px 0;background:#161616;border:1px solid #2b2b2b;border-radius:12px;color:#fff;font-size:16px}
+.rose{width:100%;max-width:340px;padding:16px;margin-top:14px;background:#fe2c55;border:0;border-radius:12px;color:#fff;font-size:17px;font-weight:700}
+.lien{color:#25f4ee;margin-top:18px;background:none;border:0;font-size:15px}
+#accueil{display:none;height:100dvh;position:relative}
+#accueil video{width:100%;height:100%;object-fit:cover}
+.haut{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px;background:linear-gradient(#000b,transparent)}
+.haut b{font-size:22px}
+.onglets{display:flex;gap:20px;color:#ddd;font-weight:700}
+.onglets span:last-child{color:#fff;border-bottom:3px solid #fff;padding-bottom:5px}
+.infos{position:absolute;left:14px;bottom:86px;text-shadow:0 1px 6px #000}
+.badge{background:linear-gradient(90deg,#b8860b,#ffd60a);color:#000;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}
+.infos p{margin-top:8px}
+.actions{position:absolute;right:12px;bottom:86px;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:34px;text-shadow:0 1px 6px #000}
+.actions small{font-size:12px;margin-top:-12px}
+.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(45deg,#25f4ee,#fe2c55);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;border:2px solid #fff}
+nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#000;border-top:1px solid #222;display:flex}
+nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#aaa;font-size:21px}
+nav small{font-size:10px}
+nav .actif{color:#fff}
+.plus{width:46px;height:31px;border-radius:9px;background:linear-gradient(90deg,#25f4ee 33%,#fff 33% 66%,#fe2c55 66%);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="connexion">
+<div class="eclair">⚡</div>
+<h1>Blink</h1>
+<p class="slogan">Regarde. Crée. Brille.</p>
+<input id="pseudo" placeholder="@ Pseudo">
+<input type="password" placeholder="Mot de passe">
+<button class="rose" onclick="entrer()">Se connecter</button>
+<button class="lien" onclick="entrer()">Continuer comme invité</button>
+</div>
+
+<div id="accueil">
+<video id="video" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" loop playsinline onclick="pauseVideo()"></video>
+<div class="haut">
+<b>⚡ Blink</b>
+<div class="onglets"><span>Suivis</span><span>Pour toi</span></div>
+<span style="font-size:24px">⌕</span>
+</div>
+<div class="infos">
+<b id="nom">@exauce.maleme</b> <span class="badge">👑 Fondateur</span>
+<p>Bienvenue sur Blink ⚡<br>#Blink #Bunia #RDC</p>
+<p>♪ Son original</p>
+</div>
+<div class="actions">
+<div class="avatar">E</div>
+<div onclick="aimer(this)">♥</div><small id="likes">128 k</small>
+<div>💬</div><small>4 520</small>
+<div>★</div><small>Enregistrer</small>
+<div>➤</div><small>Partager</small>
+</div>
+<nav>
+<div class="actif">⌂<small>Accueil</small></div>
+<div>◎<small>Découvrir</small></div>
+<div><span class="plus">+</span></div>
+<div>✉<small>Messages</small></div>
+<div>○<small>Profil</small></div>
+</nav>
+</div>
+
+<script>
+function entrer(){
+ var p=document.getElementById("pseudo").value.trim();
+ if(p){
+  if(p.charAt(0)!=="@")p="@"+p;
+  document.getElementById("nom").textContent=p;
+ }
+ document.getElementById("connexion").style.display="none";
+ document.getElementById("accueil").style.display="block";
+ document.getElementById("video").play();
+}
+function pauseVideo(){
+ var v=document.getElementById("video");
+ if(v.paused)v.play();else v.pause();
+}
+var aime=false;
+function aimer(e){
+ aime=!aime;
+ e.style.color=aime?"#fe2c55":"#fff";
+ document.getElementById("likes").textContent=aime?"128,1 k":"128 k";
+}
+</script>
+</body>
+</html>
